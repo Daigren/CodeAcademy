@@ -1,0 +1,98 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Акторы (верхний ряд) -->
+    <mxCell id="patient" value="&lt;b style=&quot;font-size:14px;&quot;&gt;Пациент&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D0E4F7;&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Записывается на прием, просматривает медкарту, анализы и рецепты&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052C52;fontColor=#FFFFFF;arcSize=14;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+      <mxGeometry x="80" y="60" width="220" height="130" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="doctor" value="&lt;b style=&quot;font-size:14px;&quot;&gt;Врач&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D0E4F7;&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Ведет прием и ЭМК, назначает анализы и выписывает рецепты&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052C52;fontColor=#FFFFFF;arcSize=14;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+      <mxGeometry x="475" y="60" width="220" height="130" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="admin" value="&lt;b style=&quot;font-size:14px;&quot;&gt;Администратор&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D0E4F7;&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Управляет учетными записями, правами доступа и расписанием&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052C52;fontColor=#FFFFFF;arcSize=14;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+      <mxGeometry x="870" y="60" width="220" height="130" as="geometry"/>
+    </mxCell>
+
+    <!-- Целевая система (центр) -->
+    <mxCell id="mis" value="&lt;b style=&quot;font-size:15px;&quot;&gt;Медицинская информационная система (МИС)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#E2ECF5;&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Автоматизирует лечебно-диагностический процесс, ведение электронных медкарт (ЭМК), запись на прием и учет назначений&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;arcSize=12;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+      <mxGeometry x="365" y="340" width="440" height="150" as="geometry"/>
+    </mxCell>
+
+    <!-- Внешние системы (нижний ряд) -->
+    <mxCell id="lab" value="&lt;b style=&quot;font-size:14px;&quot;&gt;Лаборатория&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#E2E8F0;&quot;&gt;[External Software System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Лабораторная информационная система: прием направлений и передача результатов анализов&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C757D;strokeColor=#495057;fontColor=#FFFFFF;arcSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+      <mxGeometry x="180" y="630" width="280" height="135" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pharmacy" value="&lt;b style=&quot;font-size:14px;&quot;&gt;Аптечная сеть&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#E2E8F0;&quot;&gt;[External Software System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Внешний сервис аптечной сети: прием электронных рецептов и статус отпуска лекарств&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C757D;strokeColor=#495057;fontColor=#FFFFFF;arcSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+      <mxGeometry x="710" y="630" width="280" height="135" as="geometry"/>
+    </mxCell>
+
+    <!-- Потоки: Пациент <-> МИС -->
+    <mxCell id="e1" value="Запись на прием,&lt;br&gt;персональные данные" style="html=1;strokeWidth=1.5;strokeColor=#08427B;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.35;exitY=1;entryX=0.12;entryY=0;" edge="1" parent="1" source="patient" target="mis">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-55" y="12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e2" value="ЭМК, заключения,&lt;br&gt;анализы, рецепты" style="html=1;strokeWidth=1.5;strokeColor=#1168BD;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.22;exitY=0;entryX=0.75;entryY=1;" edge="1" parent="1" source="mis" target="patient">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="50" y="-14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Потоки: Врач <-> МИС -->
+    <mxCell id="e3" value="Диагнозы, осмотры,&lt;br&gt;направления, рецепты" style="html=1;strokeWidth=1.5;strokeColor=#08427B;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.32;exitY=1;entryX=0.43;entryY=0;" edge="1" parent="1" source="doctor" target="mis">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-72" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e4" value="Расписание, ЭМК,&lt;br&gt;результаты анализов" style="html=1;strokeWidth=1.5;strokeColor=#1168BD;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.57;exitY=0;entryX=0.68;entryY=1;" edge="1" parent="1" source="mis" target="doctor">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="72" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Потоки: Администратор <-> МИС -->
+    <mxCell id="e5" value="Учетные записи,&lt;br&gt;права, расписание" style="html=1;strokeWidth=1.5;strokeColor=#08427B;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.25;exitY=1;entryX=0.78;entryY=0;" edge="1" parent="1" source="admin" target="mis">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-50" y="-14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e6" value="Отчеты, логи&lt;br&gt;аудита, статусы" style="html=1;strokeWidth=1.5;strokeColor=#1168BD;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.88;exitY=0;entryX=0.65;entryY=1;" edge="1" parent="1" source="mis" target="admin">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="55" y="12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Потоки: МИС <-> Лаборатория -->
+    <mxCell id="e7" value="Направления на анализы&lt;br&gt;[HL7 / FHIR / REST]" style="html=1;strokeWidth=1.5;strokeColor=#1168BD;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.22;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="mis" target="lab">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-68" y="-10" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e8" value="Результаты анализов&lt;br&gt;[REST / HL7]" style="html=1;strokeWidth=1.5;strokeColor=#495057;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.65;exitY=0;entryX=0.35;entryY=1;" edge="1" parent="1" source="lab" target="mis">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="62" y="12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Потоки: МИС <-> Аптечная сеть -->
+    <mxCell id="e9" value="Электронные рецепты&lt;br&gt;[REST API / JSON]" style="html=1;strokeWidth=1.5;strokeColor=#1168BD;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.65;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="mis" target="pharmacy">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-62" y="12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e10" value="Наличие лекарств,&lt;br&gt;статус отпуска [API]" style="html=1;strokeWidth=1.5;strokeColor=#495057;labelBackgroundColor=#FFFFFF;fontSize=10;fontColor=#1E293B;exitX=0.65;exitY=0;entryX=0.78;entryY=1;" edge="1" parent="1" source="pharmacy" target="mis">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="68" y="-10" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>
